@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Cloudflare.DnsRecords" Version="11.0.636" />
-        <PackageReference Include="Soenneker.Cloudflare.Zones" Version="11.0.1060" />
+        <PackageReference Include="Soenneker.Cloudflare.DnsRecords" Version="11.0.637" />
+        <PackageReference Include="Soenneker.Cloudflare.Zones" Version="11.0.1061" />
     </ItemGroup>
 </Project>
