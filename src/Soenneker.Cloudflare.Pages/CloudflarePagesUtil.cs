@@ -216,12 +216,13 @@ public sealed class CloudflarePagesUtil : ICloudflarePagesUtil
         CloudflareOpenApiClient client = await _client.Get(cancellationToken).NoSync();
         try
         {
-            var projects = new List<PagesProject>();
+            List<PagesProject>? projects = null;
+            var endpoint = client.Accounts[accountId].Pages.Projects;
             var page = 1;
 
             while (true)
             {
-                PagesProjectGetProjects200Response? result = await client.Accounts[accountId].Pages.Projects.GetAsync(config =>
+                PagesProjectGetProjects200Response? result = await endpoint.GetAsync(config =>
                 {
                     config.QueryParameters.Page = page;
                     config.QueryParameters.PerPage = 100;
@@ -230,7 +231,8 @@ public sealed class CloudflarePagesUtil : ICloudflarePagesUtil
                 if (result?.Result is not { Count: > 0 } pageProjects)
                     break;
 
-                projects.AddRange(pageProjects);
+                if (projects == null) projects = pageProjects;
+                else projects.AddRange(pageProjects);
 
                 double? totalPages = result.ResultInfo?.TotalPages;
 
@@ -241,7 +243,7 @@ public sealed class CloudflarePagesUtil : ICloudflarePagesUtil
             }
 
             _logger.LogInformation("Successfully listed Pages projects");
-            return projects;
+            return projects ?? [];
         }
         catch (Exception ex)
         {
