@@ -96,7 +96,6 @@ public sealed class CloudflarePagesUtil : ICloudflarePagesUtil
                         Owner = repoOwner,
                         RepoName = repoName,
                         ProductionBranch = productionBranch,
-                        DeploymentsEnabled = true,
                         ProductionDeploymentsEnabled = true
                     }
                 }
@@ -354,7 +353,6 @@ public sealed class CloudflarePagesUtil : ICloudflarePagesUtil
                         Owner = repoOwner,
                         RepoName = repoName,
                         ProductionBranch = productionBranch,
-                        DeploymentsEnabled = true,
                         ProductionDeploymentsEnabled = true
                     }
                 }
